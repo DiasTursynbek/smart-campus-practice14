@@ -121,3 +121,57 @@ describe("P13 validation", () => {
     for (const m of Object.values(MESSAGES)) expect(m.length).toBeGreaterThan(0);
   });
 });
+
+describe("Issue #2: duration feedback", () => {
+  const snapshot = structuredClone(BOREAL_BOOKINGS);
+
+  it("121 minutes names the duration, the limit and the fix", () => {
+    const r = checkRequest({ ...base, startTime: "12:00", durationMinutes: 121 });
+    expect(r.available).toBe(false);
+    expect(r.reasonCode).toBe("INVALID_DURATION");
+    expect(r.kind).toBe("validation");
+    expect(r.message).toContain("121");
+    expect(r.message).toContain("120-minute");
+    expect(r.message).toContain("Shorten the booking by 1 minute or");
+    expect(r.message).not.toContain("by 1 minutes");
+  });
+
+  it("150 minutes says to shorten by 30 minutes (plural)", () => {
+    const r = checkRequest({ ...base, startTime: "12:00", durationMinutes: 150 });
+    expect(r.reasonCode).toBe("INVALID_DURATION");
+    expect(r.kind).toBe("validation");
+    expect(r.message).toContain("Shorten the booking by 30 minutes");
+  });
+
+  it("0 minutes keeps the generic message", () => {
+    const r = checkRequest({ ...base, startTime: "12:00", durationMinutes: 0 });
+    expect(r.reasonCode).toBe("INVALID_DURATION");
+    expect(r.message).toBe(MESSAGES.INVALID_DURATION);
+  });
+
+  it("120 minutes is accepted", () => {
+    const r = checkRequest({ ...base, startTime: "12:00", durationMinutes: 120 });
+    expect(r.reasonCode).toBe("AVAILABLE");
+  });
+
+  it("other decisions are unchanged", () => {
+    expect(checkRequest({ ...base, startTime: "10:30", durationMinutes: 60 }).reasonCode).toBe("OVERLAP");
+    expect(
+      checkRequest({ ...base, startTime: "12:00", durationMinutes: 60, roomBlocked: true }).reasonCode
+    ).toBe("ROOM_BLOCKED");
+    expect(checkRequest({ ...base, startTime: "15:00", durationMinutes: 30 }).reasonCode).toBe("AVAILABLE");
+    expect(checkRequest({ ...base, startTime: "13:00", durationMinutes: 60 }).reasonCode).toBe("AVAILABLE");
+  });
+
+  it("AC5: Boreal Lab bookings are not mutated", () => {
+    checkRequest({ ...base, startTime: "12:00", durationMinutes: 121 });
+    checkRequest({ ...base, startTime: "12:00", durationMinutes: 150 });
+    checkRequest({ ...base, startTime: "12:00", durationMinutes: 0 });
+    checkRequest({ ...base, startTime: "12:00", durationMinutes: 120 });
+    checkRequest({ ...base, startTime: "10:30", durationMinutes: 60 });
+    checkRequest({ ...base, startTime: "12:00", durationMinutes: 60, roomBlocked: true });
+    checkRequest({ ...base, startTime: "15:00", durationMinutes: 30 });
+    checkRequest({ ...base, startTime: "13:00", durationMinutes: 60 });
+    expect(BOREAL_BOOKINGS).toEqual(snapshot);
+  });
+});
