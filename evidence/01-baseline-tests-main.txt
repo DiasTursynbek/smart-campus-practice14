@@ -1,6 +1,6 @@
 $ npx vitest run   # 2026-12-03 15:28, main = baseline 6078ad1
 
- RUN  v2.1.9 /Users/diastursynbek/Downloads/5 semester/SOFT - ИСРПО/All/smart-campus-practice14
+ RUN  v2.1.9 ~/Downloads/5 semester/SOFT - ИСРПО/All/smart-campus-practice14
 
  ✓ src/p13/contract.test.ts (20 tests) 4ms
  ✓ src/availability.test.ts (27 tests) 4ms
