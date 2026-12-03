@@ -1,0 +1,47 @@
+# main after merge of PR #3 — 15dbf46c2dbd801a7e4ac0c15e0322cc24976db6 Merge pull request #3: specific feedback for durations above 120 minutes + regression tests
+$ npx vitest run   # 2026-12-03 15:54
+ ✓ src/p13/contract.test.ts (33 tests) 5ms
+ ✓ src/explain/explain.test.ts (39 tests) 89ms
+
+ Test Files  3 passed (3)
+      Tests  99 passed (99)
+   Start at  15:54:12
+   Duration  524ms (transform 123ms, setup 0ms, collect 182ms, tests 98ms, environment 0ms, prepare 139ms)
+
+exit code: 0
+
+$ npm run typecheck   # 2026-12-03 15:54
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+exit code: 0
+
+$ npm run lint   # 2026-12-03 15:54
+
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+
+exit code: 0
+
+$ npm run build   # 2026-12-03 15:54
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 35 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.71 kB │ gzip:  0.39 kB
+dist/assets/index-Cw6QV6Cb.css   14.85 kB │ gzip:  3.59 kB
+dist/assets/index-DxhFamFE.js   150.73 kB │ gzip: 48.80 kB
+✓ built in 550ms
+exit code: 0
+
+$ git log --oneline --graph
+*   15dbf46 Merge pull request #3: specific feedback for durations above 120 minutes + regression tests
+|\  
+| * 9b0351b Address review on PR #3: correct number of bookings, no echo of unsafe durations, more regression tests (refs #1, #2)
+| * 47d3c7c AI-agent review log (security, performance, tests; each finding verified) and background-agent task plan for #2 (refs #1, #2)
+| * 0985ebe Before/after screenshots of the 121-minute validation message (refs #1)
+| * 0fe3008 Regression tests for a 121-minute request (refs #2)
+| * 19e2b43 Specific feedback for durations above 120 minutes (refs #1)
+|/  
+* 6078ad1 Baseline: final code-based Smart Campus checker from Practice #13 (86 Vitest tests pass); README with setup/test instructions and team workflow; .gitignore

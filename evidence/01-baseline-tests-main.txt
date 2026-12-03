@@ -1,0 +1,13 @@
+$ npx vitest run   # 2026-12-03 15:28, main = baseline 6078ad1
+
+ RUN  v2.1.9 ~/Downloads/5 semester/SOFT - ИСРПО/All/smart-campus-practice14
+
+ ✓ src/p13/contract.test.ts (20 tests) 4ms
+ ✓ src/availability.test.ts (27 tests) 4ms
+ ✓ src/explain/explain.test.ts (39 tests) 89ms
+
+ Test Files  3 passed (3)
+      Tests  86 passed (86)
+   Start at  15:28:51
+   Duration  460ms (transform 112ms, setup 0ms, collect 174ms, tests 97ms, environment 0ms, prepare 128ms)
+

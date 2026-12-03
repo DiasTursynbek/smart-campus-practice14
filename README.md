@@ -3,6 +3,12 @@
 > Workflow: every change starts as an issue → feature branch (never commit to `main`) → pull request that links the issue →
 > review by a teammate (no self-approval) → merge only when tests pass and a human approved. All data is fictional.
 
+## Practice #14 results
+- Issues: [#1](https://github.com/DiasTursynbek/smart-campus-practice14/issues/1), [#2](https://github.com/DiasTursynbek/smart-campus-practice14/issues/2) · PR [#3](https://github.com/DiasTursynbek/smart-campus-practice14/pull/3) from `fix/duration-feedback`, reviewed by @bagdat-mp4 (changes requested → approved), merged as `15dbf46`.
+- Baseline `6078ad1` (86 tests) → final `15dbf46` (99 tests; typecheck, lint, build pass).
+- Live demo (GitHub Pages, built from `15dbf46`): https://diastursynbek.github.io/smart-campus-practice14/
+- Report: [report/Practice14_Tursynbek_Dias.pdf](report/Practice14_Tursynbek_Dias.pdf) · command outputs: `evidence/` · screenshots: `screenshots/` · AI review log: `docs/ai-review-log.md` · AI sessions: `docs/ai-sessions/` · background-agent plan: `docs/background-agent-task.md`.
+
 # Smart Campus Room Availability Checker
 
 A one-page React + TypeScript (Vite) app. A student selects one fictional room, enters the current time and a start/end time, and gets **Available / Unavailable** with a reason. The page never creates or saves a booking. No login, database, backend, secrets or external services.

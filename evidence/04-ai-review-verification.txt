@@ -1,0 +1,11 @@
+S2 '9' x 400 (string)              | INVALID_DURATION | Infinity minutes is longer than the 120-minute (2-hour) limit. Shorten the booking by Infinity minutes or split it into two bookings.
+S2 1e21 (number)                   | INVALID_DURATION | 1e+21 minutes is longer than the 120-minute (2-hour) limit. Shorten the booking by 1e+21 minutes or split it into two bookings.
+T1 ""                              | INVALID_DURATION | generic: true
+T1 "abc"                           | INVALID_DURATION | generic: true
+T1 "30.5"                          | INVALID_DURATION | generic: true
+T1 -10                             | INVALID_DURATION | generic: true
+T1 null                            | INVALID_DURATION | generic: true
+T2 '121' (string)                  | INVALID_DURATION | 121 minutes is longer than the 120-minute (2-hour) limit. Shorten the booking by 1 minute or split it into two bookings.
+T3 23:00 / 121                     | INVALID_DURATION | 121 minutes is longer than the 120-minute (2-hour) limit. Shorten the booking by 1 minute or split it into two bookings.
+T3 08:00 / 121                     | INVALID_DURATION | 121 minutes is longer than the 120-minute (2-hour) limit. Shorten the booking by 1 minute or split it into two bookings.
+T5 300                             | INVALID_DURATION | 300 minutes is longer than the 120-minute (2-hour) limit. Shorten the booking by 180 minutes or split it into two bookings.

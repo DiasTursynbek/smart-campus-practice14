@@ -1,0 +1,44 @@
+$ npx vitest run   # 2026-12-03 15:28, branch fix/duration-feedback
+
+ RUN  v2.1.9 ~/Downloads/5 semester/SOFT - ИСРПО/All/smart-campus-practice14
+
+ ✓ src/p13/contract.test.ts (26 tests) 4ms
+ ✓ src/availability.test.ts (27 tests) 4ms
+ ✓ src/explain/explain.test.ts (39 tests) 88ms
+
+ Test Files  3 passed (3)
+      Tests  92 passed (92)
+   Start at  15:28:52
+   Duration  440ms (transform 83ms, setup 0ms, collect 141ms, tests 97ms, environment 0ms, prepare 121ms)
+
+exit code: 0
+
+$ npm run typecheck   # 2026-12-03 15:28, branch fix/duration-feedback
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+exit code: 0
+
+$ npm run lint   # 2026-12-03 15:28, branch fix/duration-feedback
+
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+
+exit code: 0
+
+$ npm run build   # 2026-12-03 15:28, branch fix/duration-feedback
+vite v5.4.8 building for production...
+transforming...
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 35 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.71 kB │ gzip:  0.39 kB
+dist/assets/index-Cw6QV6Cb.css   14.85 kB │ gzip:  3.59 kB
+dist/assets/index-C4BiJEgl.js   150.61 kB │ gzip: 48.77 kB
+✓ built in 533ms
+exit code: 0
+
