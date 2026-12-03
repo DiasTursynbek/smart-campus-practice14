@@ -46,6 +46,25 @@ function validationResult(code: ValidationCode): RequestResult {
   return { available: false, reasonCode: code, message: MESSAGES[code], kind: "validation" };
 }
 
+function plural(n: number, word: string): string {
+  return `${n} ${word}${n === 1 ? "" : "s"}`;
+}
+
+/** Specific feedback for a whole-number duration above the booking limit. */
+function tooLongResult(duration: number): RequestResult {
+  const excess = duration - MAX_BOOKING_MINUTES;
+  const limitHours = MAX_BOOKING_MINUTES / 60;
+  return {
+    available: false,
+    reasonCode: "INVALID_DURATION",
+    message:
+      `${plural(duration, "minute")} is longer than the ${MAX_BOOKING_MINUTES}-minute ` +
+      `(${limitHours}-hour) limit. Shorten the booking by ${plural(excess, "minute")} ` +
+      `or split it into two bookings.`,
+    kind: "validation",
+  };
+}
+
 function parseDuration(value: RequestInput["durationMinutes"]): number | null {
   if (typeof value === "number") return Number.isInteger(value) ? value : null;
   if (typeof value === "string" && /^-?\d+$/.test(value.trim())) return Number(value.trim());
@@ -71,7 +90,8 @@ function validateAndParse(
   if (start === null || current === null) return { error: validationResult("INVALID_TIME") };
 
   const duration = parseDuration(input.durationMinutes);
-  if (duration === null || duration <= 0 || duration > MAX_BOOKING_MINUTES) {
+  if (duration !== null && duration > MAX_BOOKING_MINUTES) return { error: tooLongResult(duration) };
+  if (duration === null || duration <= 0) {
     return { error: validationResult("INVALID_DURATION") };
   }
   if (start + duration > MINUTES_PER_DAY) return { error: validationResult("INVALID_RANGE") };
