@@ -1,0 +1,16 @@
+Read AGENTS.md first. You are on branch fix/duration-feedback (PR #3) in the Smart Campus repository. You cannot run commands; I will run all checks.
+
+Address these review findings (they were verified by re-running the code). Keep the diff small; do not touch src/availability.ts, src/sampleData.ts, package.json, AGENTS.md, CLAUDE.md, or any existing test outside the "Issue #2: duration feedback" block.
+
+1. src/p13/contract.ts — "split it into two bookings" is wrong above 240 minutes (300 minutes would need three). Replace it with the real number: bookings needed = Math.ceil(duration / MAX_BOOKING_MINUTES), worded like "or split it into 3 bookings of at most 120 minutes each". For 121 this reads "2 bookings".
+2. src/p13/contract.ts — a duration that is not a safe integer or is longer than a whole day (MINUTES_PER_DAY) must not be echoed (today a 400-digit string prints "Infinity minutes" and 1e21 prints "1e+21 minutes"). For such values return the existing generic validationResult("INVALID_DURATION"). Durations from 121 up to MINUTES_PER_DAY keep the specific message.
+3. src/p13/contract.test.ts, inside the existing "Issue #2: duration feedback" block only, add tests:
+   - the generic message (exactly MESSAGES.INVALID_DURATION, kind "validation") for "", "abc", "30.5", -10 and NaN;
+   - the string "121" gives the same message as the number 121;
+   - precedence: 08:00/121 and 23:00/121 return INVALID_DURATION (not PAST_START / INVALID_RANGE);
+   - 300 minutes says "3 bookings"; 121 minutes says "2 bookings";
+   - "9".repeat(400) and 1e21 return the generic message and the message does not contain "Infinity" or "e+";
+   - 1440 minutes still gets the specific message; 1441 gets the generic one.
+   Update the existing 121/150 assertions only if the new wording requires it (keep them at least as strict).
+
+Reply with the changed lines and anything the reviewer should re-check.

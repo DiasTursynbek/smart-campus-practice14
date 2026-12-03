@@ -163,6 +163,62 @@ describe("Issue #2: duration feedback", () => {
     expect(checkRequest({ ...base, startTime: "13:00", durationMinutes: 60 }).reasonCode).toBe("AVAILABLE");
   });
 
+  it("non-integer, empty, negative and NaN durations get the generic message", () => {
+    for (const d of ["", "abc", "30.5", -10, NaN]) {
+      const r = checkRequest({ ...base, startTime: "12:00", durationMinutes: d });
+      expect(r.reasonCode).toBe("INVALID_DURATION");
+      expect(r.kind).toBe("validation");
+      expect(r.message).toBe(MESSAGES.INVALID_DURATION);
+    }
+  });
+
+  it('the string "121" gives the same message as the number 121', () => {
+    const fromString = checkRequest({ ...base, startTime: "12:00", durationMinutes: "121" });
+    const fromNumber = checkRequest({ ...base, startTime: "12:00", durationMinutes: 121 });
+    expect(fromString).toEqual(fromNumber);
+    expect(fromString.message).toContain("121");
+  });
+
+  it("duration error takes precedence over PAST_START and INVALID_RANGE", () => {
+    expect(checkRequest({ ...base, startTime: "08:00", durationMinutes: 121 }).reasonCode).toBe("INVALID_DURATION");
+    expect(checkRequest({ ...base, startTime: "23:00", durationMinutes: 121 }).reasonCode).toBe("INVALID_DURATION");
+  });
+
+  it("23:30 with 121 minutes: duration feedback first, then the 24:00 rule after shortening (review on PR #3)", () => {
+    expect(checkRequest({ ...base, startTime: "23:30", durationMinutes: 121 }).reasonCode).toBe("INVALID_DURATION");
+    const shortened = checkRequest({ ...base, startTime: "23:30", durationMinutes: 120 });
+    expect(shortened.reasonCode).toBe("INVALID_RANGE");
+    expect(shortened.message).toBe(MESSAGES.INVALID_RANGE);
+  });
+
+  it("says how many bookings are needed", () => {
+    expect(checkRequest({ ...base, startTime: "12:00", durationMinutes: 300 }).message).toContain("3 bookings");
+    const r = checkRequest({ ...base, startTime: "12:00", durationMinutes: 121 });
+    expect(r.message).toContain("2 bookings");
+    expect(r.message).toContain("of at most 120 minutes each");
+  });
+
+  it("does not echo unsafe huge durations", () => {
+    for (const d of ["9".repeat(400), 1e21]) {
+      const r = checkRequest({ ...base, startTime: "12:00", durationMinutes: d });
+      expect(r.reasonCode).toBe("INVALID_DURATION");
+      expect(r.kind).toBe("validation");
+      expect(r.message).toBe(MESSAGES.INVALID_DURATION);
+      expect(r.message).not.toContain("Infinity");
+      expect(r.message).not.toContain("e+");
+    }
+  });
+
+  it("a full day (1440) keeps the specific message; 1441 gets the generic one", () => {
+    const day = checkRequest({ ...base, startTime: "12:00", durationMinutes: 1440 });
+    expect(day.reasonCode).toBe("INVALID_DURATION");
+    expect(day.message).not.toBe(MESSAGES.INVALID_DURATION);
+    expect(day.message).toContain("1440 minutes");
+    expect(day.message).toContain("12 bookings");
+    const over = checkRequest({ ...base, startTime: "12:00", durationMinutes: 1441 });
+    expect(over.message).toBe(MESSAGES.INVALID_DURATION);
+  });
+
   it("AC5: Boreal Lab bookings are not mutated", () => {
     checkRequest({ ...base, startTime: "12:00", durationMinutes: 121 });
     checkRequest({ ...base, startTime: "12:00", durationMinutes: 150 });

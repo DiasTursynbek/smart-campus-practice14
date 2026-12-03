@@ -54,13 +54,14 @@ function plural(n: number, word: string): string {
 function tooLongResult(duration: number): RequestResult {
   const excess = duration - MAX_BOOKING_MINUTES;
   const limitHours = MAX_BOOKING_MINUTES / 60;
+  const bookings = Math.ceil(duration / MAX_BOOKING_MINUTES);
   return {
     available: false,
     reasonCode: "INVALID_DURATION",
     message:
       `${plural(duration, "minute")} is longer than the ${MAX_BOOKING_MINUTES}-minute ` +
       `(${limitHours}-hour) limit. Shorten the booking by ${plural(excess, "minute")} ` +
-      `or split it into two bookings.`,
+      `or split it into ${bookings} bookings of at most ${MAX_BOOKING_MINUTES} minutes each.`,
     kind: "validation",
   };
 }
@@ -90,6 +91,10 @@ function validateAndParse(
   if (start === null || current === null) return { error: validationResult("INVALID_TIME") };
 
   const duration = parseDuration(input.durationMinutes);
+  // Never echo huge or unsafe numbers (e.g. 1e21, or a 400-digit string that parses to Infinity).
+  if (duration !== null && (!Number.isSafeInteger(duration) || duration > MINUTES_PER_DAY)) {
+    return { error: validationResult("INVALID_DURATION") };
+  }
   if (duration !== null && duration > MAX_BOOKING_MINUTES) return { error: tooLongResult(duration) };
   if (duration === null || duration <= 0) {
     return { error: validationResult("INVALID_DURATION") };

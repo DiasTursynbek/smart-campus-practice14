@@ -1,0 +1,20 @@
+You are working in the Smart Campus Room Availability Checker repository (React + TypeScript + Vite, Vitest). Read AGENTS.md first and follow it. You are on the feature branch fix/duration-feedback. You cannot run commands; I will run the tests and review your diff.
+
+Implement GitHub Issue #1 and Issue #2. Keep the change small and focused.
+
+Issue #1 — Improve feedback for invalid duration > 120 minutes.
+Current behavior: in src/p13/contract.ts, a duration of 121 minutes returns reasonCode INVALID_DURATION with the generic message "Enter a whole number of minutes greater than 0 and at most 120." — the same text as for 0 or a non-number.
+Expected: for a whole-number duration above MAX_BOOKING_MINUTES, the result keeps available: false, reasonCode "INVALID_DURATION" and kind "validation", but the message names the entered duration, the limit and the fix, for example: "121 minutes is longer than the 120-minute (2-hour) limit. Shorten the booking by 1 minute or split it into two bookings." Use MAX_BOOKING_MINUTES instead of hard-coding 120 or 2, and use "minute"/"minutes" correctly for the difference.
+Must stay unchanged: the generic message for 0, negative, empty and non-integer durations; acceptance of exactly 120 minutes; every other validation and decision (INVALID_TIME, INVALID_RANGE, PAST_START, OVERLAP, ROOM_BLOCKED, AVAILABLE) and their order; src/availability.ts; src/sampleData.ts; the MESSAGES keys. Do not change package.json, AGENTS.md or CLAUDE.md.
+
+Issue #2 — Add a regression test for a 121-minute request.
+In src/p13/contract.test.ts add a describe block named "Issue #2: duration feedback" with tests for:
+- 121 minutes: available false, reasonCode INVALID_DURATION, kind validation, message contains "121" and "120-minute" and "1 minute";
+- 150 minutes: the message says to shorten by 30 minutes (plural);
+- 0 minutes: INVALID_DURATION with exactly MESSAGES.INVALID_DURATION (unchanged generic text);
+- 120 minutes: AVAILABLE;
+- re-test of decisions: 10:30/60 OVERLAP, 12:00/60 with roomBlocked ROOM_BLOCKED, 15:00/30 and 13:00/60 (touching Lab Session B) AVAILABLE;
+- the Boreal Lab bookings are deeply equal before and after running all of the above (AC5).
+Do not edit or delete existing tests.
+
+When you finish, reply with: the files you changed, a short explanation of the change, and anything you think a reviewer should check.
