@@ -1,0 +1,14 @@
+Read AGENTS.md first. You are on branch fix/duration-feedback in the Smart Campus repository. You cannot run commands.
+
+I ran `npx vitest run` after your previous change for Issues #1/#2. 91 tests pass and 1 fails:
+
+ FAIL  src/p13/contract.test.ts > Issue #2: duration feedback > 121 minutes names the duration, the limit and the fix
+AssertionError: expected '121 minutes is longer than the 120-mi…' not to contain '1 minutes'
+Received: "121 minutes is longer than the 120-minute (2-hour) limit. Shorten the booking by 1 minute or split it into two bookings."
+ ❯ src/p13/contract.test.ts:136:27
+    135|     expect(r.message).toContain("1 minute");
+    136|     expect(r.message).not.toContain("1 minutes");
+
+The implementation output is what Issue #1 asked for; the test is wrong: "1 minutes" is a substring of "121 minutes", and line 135 `toContain("1 minute")` would also pass on "121 minutes" alone, so it does not prove the singular fix text.
+
+Fix only the assertions of this one test in src/p13/contract.test.ts so that it checks the singular form unambiguously (for example the exact phrase "Shorten the booking by 1 minute or"). Keep the other assertions of this test and do not touch any other test or src/p13/contract.ts. Reply with the exact lines you changed.

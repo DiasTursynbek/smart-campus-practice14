@@ -1,0 +1,5 @@
+claude_code_version: 2.1.322
+model: claude-sonnet-5-5
+tools available: ['Edit', 'Glob', 'Grep', 'Read']
+tool calls: Read(AGENTS.md), Read(src/p13/contract.ts), Grep(^import|^describe\(|^\}\);|^const |^function ), Edit(src/p13/contract.ts), Edit(src/p13/contract.ts), Read(src/p13/contract.test.ts)
+duration: 19.0 s, turns: 7

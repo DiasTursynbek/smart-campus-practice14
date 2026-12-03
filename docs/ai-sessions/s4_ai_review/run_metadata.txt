@@ -1,0 +1,5 @@
+claude_code_version: 2.1.322
+model: claude-sonnet-5-5
+tools available: ['Glob', 'Grep', 'Read']
+tool calls: Glob(**/AGENTS.md), Read(AGENTS.md), Read(src/p13/contract.ts), Read(src/p13/contract.test.ts), Grep(p13/contract|checkRequest|validateRequest|dangerouslySetInnerHTML|innerHTML), Grep(result|message|maxLength|type=|inputMode)
+duration: 41.4 s, turns: 7
