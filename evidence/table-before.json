@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "id": "D0",
+   "input": "12:00 / 0 min",
+   "expected": "INVALID_DURATION (generic message)",
+   "reasonCode": "INVALID_DURATION",
+   "message": "Enter a whole number of minutes greater than 0 and at most 120."
+  },
+  {
+   "id": "D120",
+   "input": "12:00 / 120 min",
+   "expected": "AVAILABLE",
+   "reasonCode": "AVAILABLE",
+   "message": "Available: the room is free for the requested time."
+  },
+  {
+   "id": "D121",
+   "input": "12:00 / 121 min",
+   "expected": "INVALID_DURATION, message names 121, the 120-minute limit and 'by 1 minute'",
+   "reasonCode": "INVALID_DURATION",
+   "message": "Enter a whole number of minutes greater than 0 and at most 120."
+  },
+  {
+   "id": "D150",
+   "input": "12:00 / 150 min",
+   "expected": "INVALID_DURATION, 'by 30 minutes'",
+   "reasonCode": "INVALID_DURATION",
+   "message": "Enter a whole number of minutes greater than 0 and at most 120."
+  },
+  {
+   "id": "OVL",
+   "input": "10:30 / 60 min",
+   "expected": "OVERLAP",
+   "reasonCode": "OVERLAP",
+   "message": "Unavailable: this time overlaps an existing booking."
+  },
+  {
+   "id": "BLK",
+   "input": "12:00 / 60 min / blocked",
+   "expected": "ROOM_BLOCKED",
+   "reasonCode": "ROOM_BLOCKED",
+   "message": "Unavailable: the room is blocked for maintenance."
+  },
+  {
+   "id": "ADJ1",
+   "input": "15:00 / 30 min",
+   "expected": "AVAILABLE (touches end of Lab Session B)",
+   "reasonCode": "AVAILABLE",
+   "message": "Available: the room is free for the requested time."
+  },
+  {
+   "id": "ADJ2",
+   "input": "13:00 / 60 min",
+   "expected": "AVAILABLE (ends at start of Lab Session B)",
+   "reasonCode": "AVAILABLE",
+   "message": "Available: the room is free for the requested time."
+  }
+ ],
+ "bookingsUnchanged": true
+}

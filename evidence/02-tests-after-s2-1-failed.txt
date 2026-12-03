@@ -1,0 +1,33 @@
+$ npx vitest run   # 2026-12-03 15:28, branch fix/duration-feedback, after AI session s2 (before test fix)
+
+ RUN  v2.1.9 /Users/diastursynbek/Downloads/5 semester/SOFT - ИСРПО/All/smart-campus-practice14
+
+ ✓ src/availability.test.ts (27 tests) 4ms
+ ❯ src/p13/contract.test.ts (26 tests | 1 failed) 8ms
+   × Issue #2: duration feedback > 121 minutes names the duration, the limit and the fix 4ms
+     → expected '121 minutes is longer than the 120-mi…' not to contain '1 minutes'
+ ✓ src/explain/explain.test.ts (39 tests) 90ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/p13/contract.test.ts > Issue #2: duration feedback > 121 minutes names the duration, the limit and the fix
+AssertionError: expected '121 minutes is longer than the 120-mi…' not to contain '1 minutes'
+
+Expected: "1 minutes"
+Received: "121 minutes is longer than the 120-minute (2-hour) limit. Shorten the booking by 1 minute or split it into two bookings."
+
+ ❯ src/p13/contract.test.ts:136:27
+    134|     expect(r.message).toContain("120-minute");
+    135|     expect(r.message).toContain("1 minute");
+    136|     expect(r.message).not.toContain("1 minutes");
+       |                           ^
+    137|   });
+    138| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 91 passed (92)
+   Start at  15:28:28
+   Duration  564ms (transform 114ms, setup 0ms, collect 179ms, tests 102ms, environment 0ms, prepare 126ms)
+
